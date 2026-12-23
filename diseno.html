@@ -147,26 +147,32 @@ section[id]{scroll-margin-top:18px}
 .tag .ver{display:block;text-align:center;background:var(--wa);color:#fff;border-radius:999px;font:800 13px var(--txt);padding:9px 6px;margin-top:9px;white-space:nowrap}
 .vacio{grid-column:1/-1;background:var(--sup);border-radius:20px;padding:22px;text-align:center;font:700 16px var(--txt)}
 
-/* ---------- Materiales y cuidado ---------- */
-.cuida{margin-top:56px;display:grid;gap:30px}
+/* ---------- Materiales y cuidado (tendedero) ---------- */
+.cuida{margin-top:56px;display:grid;gap:26px}
 .cuida .h2{font-size:clamp(30px,5.4vw,40px)}
-.muestras,.simbolos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:18px}
-.muestras li,.simbolos li{text-align:center;display:grid;justify-items:center;align-content:start;gap:4px}
-.muestras svg{width:84px;height:84px;filter:drop-shadow(0 8px 8px rgba(80,40,20,.16))}
-.muestras li:nth-child(1) svg{transform:rotate(-6deg)}.muestras li:nth-child(2) svg{transform:rotate(5deg)}.muestras li:nth-child(3) svg{transform:rotate(-3deg)}
-.muestras b{font:800 15px/1.2 var(--tit);color:var(--tinta);margin-top:6px}
-.muestras span{font:600 13px/1.35 var(--txt);color:var(--suave)}
-.puntada{height:0;border-top:2px dashed #e6c3d3}
-.simbolos svg{width:58px;height:58px;color:var(--fram)}
-.simbolos span{font:700 14px/1.35 var(--txt);color:var(--tinta);max-width:16ch}
 .cuida .sub{margin-top:4px}
-.cuida.ver .muestras li,.cuida.ver .simbolos li{animation:muestra .5s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
-.cuida.ver .simbolos li{animation-delay:calc(var(--i) * 70ms + 220ms)}
-@keyframes muestra{from{opacity:0;transform:translateY(12px) scale(.94)}}
-@media (min-width:860px){
- .cuida{grid-template-columns:1fr auto 1fr;gap:0 40px;align-items:start}
- .puntada{width:0;height:100%;min-height:200px;border-top:0;border-left:2px dashed #e6c3d3}
-}
+.linea{position:relative;margin-top:8px;margin-inline:0 -14px}
+.linea svg.cuerda{display:block;width:100%;height:46px;overflow:visible}
+.colg{position:absolute;display:grid;justify-items:center;width:112px;transform-origin:50% 6px}
+.pinza{width:16px;height:30px;position:relative;z-index:2}.pinza svg{display:block;width:16px;height:30px}
+.lazo{width:2px;height:16px;background:#b98a6a;margin-top:-6px;position:relative;z-index:1}
+.colg.mid .lazo{height:30px}
+.tagp{position:relative;margin-top:-8px;width:var(--tw,104px);padding:22px 8px 12px;text-align:center;background:var(--p,#fff7ea);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px);filter:drop-shadow(0 8px 8px rgba(70,30,20,.18))}
+.tagp::before{content:"";position:absolute;left:50%;top:8px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+.tagp svg{width:56px;height:56px;margin:2px auto 0;display:block}
+.tagp b{display:block;font:800 13.5px/1.15 var(--tit);color:var(--tinta);margin-top:4px}
+.tagp span{display:block;font:600 12px/1.25 var(--txt);color:var(--suave);margin-top:2px}
+.raso{margin-top:-8px;width:var(--rw,94px);padding:14px 8px 20px;text-align:center;background:linear-gradient(90deg,#fff 0,#fdf6f9 40%,#fff 60%,#f8eef3 100%);border-left:1px solid #efdce5;border-right:1px solid #efdce5;box-shadow:0 8px 10px -8px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%)}
+.raso svg{width:40px;height:40px;color:var(--fram);margin:0 auto;display:block}
+.raso b{display:block;font:700 12.5px/1.3 var(--txt);color:var(--tinta);margin-top:6px}
+.raso::after{content:"";display:block;width:60%;margin:8px auto 0;border-top:1px dashed #e6a9c2}
+.linea .colg{opacity:0}
+.linea.go .colg{opacity:1;animation:mece 1.9s cubic-bezier(.3,1.35,.5,1) both,brisa 6s ease-in-out infinite;animation-delay:calc(var(--i) * 130ms),calc(var(--i) * 300ms + 2.2s)}
+@keyframes mece{0%{opacity:0;transform:translateY(-18px) rotate(-18deg)}12%{opacity:1}35%{transform:translateY(0) rotate(9deg)}58%{transform:rotate(-4deg)}78%{transform:rotate(1.5deg)}100%{transform:rotate(var(--r,0deg))}}
+@keyframes brisa{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 2deg))}}
+@media (max-width:420px){.cuida{--tw:98px;--rw:88px}}
+@media (min-width:860px){.cuida{grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}.linea{margin-inline:0}}
+@media (prefers-reduced-motion:reduce){.linea .colg{opacity:1}}
 /* ---------- Cómo comprar (etiqueta de envío) ---------- */
 .comprar{margin-top:50px}
 .envio{position:relative;margin-top:18px;background:#fff;border-radius:22px;padding:20px 18px;border:2px solid var(--tinta)}
@@ -542,17 +548,36 @@ const SIMBOLO = {
  mano: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22l6 32h36l6-32"/><path d="M8 22c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0"/><path d="M27 44V30a3 3 0 0 1 6 0v8M33 36v-9a3 3 0 0 1 6 0v11M39 37v-6a3 3 0 0 1 6 0v9c0 6-4 10-10 10h-2c-4 0-7-2-9-6l-4-6a3 3 0 0 1 5-3l2 3"/></svg>',
  exprimir: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 32c6-8 12 8 18 0s12 8 18 0 8-6 8-6"/><path d="M10 32c0-6 4-10 8-10M54 26c0 6-4 10-8 10"/><path d="M14 14l36 36M50 14 14 50"/></svg>',
  plano: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="10" width="44" height="44" rx="3"/><path d="M20 32h24"/></svg>'};
+const PINZA = '<svg viewBox="0 0 16 30" aria-hidden="true"><rect x="1.5" y="0" width="6" height="30" rx="2" fill="#e2a86e"/><rect x="8.5" y="0" width="6" height="30" rx="2" fill="#d08f52"/><rect x="0" y="11" width="16" height="4" rx="2" fill="#9aa3ab"/><circle cx="8" cy="13" r="2.2" fill="#c3cad0"/></svg>';
+let MATS = [], CUI = [];
+function tendedero(id, items, tipo, alto){
+ const caja = $('#' + id); if (!caja) return; const w = caja.clientWidth || 340, n = items.length, hond = 62;
+ const xs = items.map((_, i) => w * (n === 3 ? [.18, .5, .82][i] : .15 + .7 * (n === 1 ? .5 : i / (n - 1))));
+ const yy = x => { const t = x / w; return 10 + (hond - 10) * 2 * t * (1 - t) * .98; };
+ const tw = caja.id;
+ const cuerda = `<svg class="cuerda" viewBox="0 0 ${w} 46" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="tw-${tw}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><rect width="5" height="10" fill="#f4dfc8"/><rect x="5" width="5" height="10" fill="#e98fb2"/></pattern></defs><path d="M-4 10 Q ${w / 2} ${hond} ${w + 4} 10" stroke="rgba(80,30,40,.12)" stroke-width="5" fill="none" transform="translate(0 4)"/><path d="M-4 10 Q ${w / 2} ${hond} ${w + 4} 10" stroke="url(#tw-${tw})" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+ caja.style.height = alto + 'px';
+ caja.innerHTML = cuerda + items.map((it, i) => { const r = [-3, 2, -2, 3][i % 4];
+  const cuerpo = tipo === 'm' ? `<div class="lazo"></div><div class="tagp" style="--p:${it.c}">${it.d}<b>${it.t}</b>${it.u ? `<span>${it.u}</span>` : ''}</div>` : `<div class="raso">${it.d}<b>${it.t}</b></div>`;
+  return `<div class="colg${i === 1 && n === 3 ? ' mid' : ''}" style="--i:${i};--r:${r}deg;left:${(xs[i] - 56).toFixed(0)}px;top:${(yy(xs[i]) - 16).toFixed(0)}px">${tipo === 'm' ? `<div class="pinza">${PINZA}</div>` : `<div class="pinza">${PINZA}</div>`}${cuerpo}</div>`; }).join('');
+ const fondo = Math.max(...[...caja.querySelectorAll('.colg')].map(c => c.offsetTop + c.offsetHeight)); if (fondo > 0) caja.style.height = (fondo + 18) + 'px'; }
 function materiales(){
  const lin = k => String(T(k) || '').split('\n').map(l => l.split('|')).filter(x => x[0].trim());
  let mats = lin('Materiales'); if (!mats.length) mats = [['Hilo 100 % algodón', 'Amigurumis, flores y llaveros'], ['Chenille', 'Amigurumis, flores y llaveros'], ['Cintas', 'Carteras y bolsos']];
  let cui = lin('Cuidado').map(x => x[0]); if (!cui.length) cui = ['Lávalos a mano con jabón suave', 'Sin exprimir', 'Déjalos secar en horizontal'];
- const dib = n => { n = N(n); return n.indexOf('chenil') > -1 ? DIBUJO.chenille : n.indexOf('cint') > -1 ? DIBUJO.cinta : DIBUJO.algodon; };
+ const tipo = n => { n = N(n); return n.indexOf('chenil') > -1 ? 'chenille' : n.indexOf('cint') > -1 ? 'cinta' : 'algodon'; };
+ const PAPEL = {algodon: '#fff7ea', chenille: '#ffe3ee', cinta: '#f1dcc2'};
  const sim = (t, i) => { t = N(t); return t.indexOf('exprim') > -1 || t.indexOf('torc') > -1 ? SIMBOLO.exprimir : t.indexOf('horizont') > -1 || t.indexOf('secar') > -1 ? SIMBOLO.plano : t.indexOf('mano') > -1 || t.indexOf('lav') > -1 ? SIMBOLO.mano : [SIMBOLO.mano, SIMBOLO.exprimir, SIMBOLO.plano][i % 3]; };
- const fr = fx(T('Frase cuidado')) || 'Para conservar tus amigurumis y carteras:';
- $('#materiales').innerHTML = `<div><h2 class="h2">${fx(T('Título materiales')) || 'Con qué tejemos'}</h2><ul class="muestras">${mats.map((m, i) => `<li style="--i:${i}">${dib(m[0])}<b>${fx(m[0].trim())}</b>${m[1] ? `<span>${fx(m[1].trim())}</span>` : ''}</li>`).join('')}</ul></div><div class="puntada" aria-hidden="true"></div><div><h2 class="h2">${fx(T('Título cuidado')) || 'Para que te duren'}</h2><p class="sub">${fr}</p><ul class="simbolos">${cui.map((c, i) => `<li style="--i:${i}">${sim(c, i)}<span>${fx(c.trim())}</span></li>`).join('')}</ul></div>`;
- const sc = $('#materiales'); sc.hidden = false;
- if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sc.classList.add('ver'); io.disconnect(); } }, {threshold: .2}); io.observe(sc); } else sc.classList.add('ver');
+ MATS = mats.slice(0, 4).map(m => { const k = tipo(m[0]); return {d: DIBUJO[k], c: PAPEL[k], t: fx(m[0].trim()), u: m[1] ? fx(m[1].trim()) : ''}; });
+ CUI = cui.slice(0, 4).map((c, i) => ({d: sim(c, i), t: fx(c.trim())}));
+ const fr = fx(T('Frase cuidado')) || 'Para conservar tus detalles tejidos:';
+ $('#materiales').innerHTML = `<div><h2 class="h2">${fx(T('Título materiales')) || 'Con qué tejemos'}</h2><div class="linea" id="tdM"></div></div><div><h2 class="h2">${fx(T('Título cuidado')) || 'Para que luzcan como el primer día'}</h2><p class="sub">${fr}</p><div class="linea" id="tdC"></div></div>`;
+ $('#materiales').hidden = false; pintarTendederos();
+ const ls = [$('#tdM'), $('#tdC')];
+ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: .35}); ls.forEach(l => io.observe(l)); } else ls.forEach(l => l.classList.add('go'));
+ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(pintarTendederos, 150); });
 }
+function pintarTendederos(){ tendedero('tdM', MATS, 'm', 290); tendedero('tdC', CUI, 'c', 250); requestAnimationFrame(dibujarCinta); }
 /* ---------- Cómo comprar y opiniones ---------- */
 function comoComprar(){
  const w = wa('Hola ' + B.nombre + '! Quiero hacer un pedido');
