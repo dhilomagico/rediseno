@@ -150,7 +150,6 @@ section[id]{scroll-margin-top:18px}
 /* ---------- Cómo comprar (etiqueta de envío) ---------- */
 .comprar{margin-top:50px}
 .envio{position:relative;margin-top:18px;background:#fff;border-radius:22px;padding:20px 18px;border:2px solid var(--tinta)}
-.envio::before{content:"ENVÍO";position:absolute;right:16px;top:16px;font:800 11px var(--txt);letter-spacing:.12em;color:var(--fram);border:2px solid var(--fram);border-radius:6px;padding:2px 6px;transform:rotate(6deg)}
 .pasos{list-style:none;display:grid}
 .pasos li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:12px 0;border-top:1.5px dashed #e3d2da}
 .pasos li:first-child{border-top:0}
@@ -207,7 +206,8 @@ section[id]{scroll-margin-top:18px}
 .perr{color:#8a2a1c;font:800 14px var(--txt)}
 .lnk{font:800 14px var(--txt);color:var(--fram2);text-decoration:underline;text-underline-offset:3px}
 .anchor{font:700 15px var(--txt)}.anchor b{font:800 18px var(--tit);color:var(--fram)}
-.noropa{font:700 14px var(--txt);color:var(--suave)}
+.noropa{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#fff4d1;color:#6b4a00;border-radius:14px;padding:12px 14px;font:800 14px/1.45 var(--txt)}
+.noropa svg{flex:none;width:18px;height:18px;margin-top:1px}
 
 /* ---------- Pie y términos ---------- */
 footer{margin-top:60px;background:var(--fram);color:#ffe1ec;padding:30px 0 110px}
@@ -522,7 +522,7 @@ function personalizado(){ if (!B.whatsapp) return;
  if (hechos.length) h += `${hl ? `<p class="hlab">${hl}</p>` : ''}<div class="hechos">${hechos.map(([p, i]) => `<button class="hecho" type="button" data-i="${i}" aria-label="Ver ${esc(p.nombre)}"><img src="${esc(sz(fotos(p)[0], 200))}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(p.nombre)}</button>`).join('')}</div>`;
  if (mp.length) h += `<ol class="mpasos">${mp.map(x => `<li>${x}</li>`).join('')}</ol>`;
  if (desde) h += `<p class="anchor" style="margin-top:14px">Personalizados desde <b>${desde}</b></p>`;
- if (B.perNota) h += `<p class="noropa">${esc(B.perNota)}</p>`;
+ if (B.perNota) h += `<p class="noropa" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg><span>${esc(B.perNota)}</span></p>`;
  h += '</div><form class="perf" id="perf" novalidate>';
  if (TIPOS.length) h += `<div><span class="flab">${fx(T('Pregunta 1'))}</span><div class="pchips" role="group">${TIPOS.map(t => `<button class="pchip" type="button" data-g="tipo" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
  h += `<label><span class="flab">${fx(T('Pregunta 2'))}</span><textarea id="pdesc" rows="4" placeholder="${esc(T('Ejemplo pregunta 2'))}"></textarea></label>`;
