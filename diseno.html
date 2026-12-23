@@ -150,23 +150,33 @@ section[id]{scroll-margin-top:18px}
 /* ---------- Cómo comprar (etiqueta de envío) ---------- */
 .comprar{margin-top:50px}
 .envio{position:relative;margin-top:18px;background:#fff;border-radius:22px;padding:20px 18px;border:2px solid var(--tinta)}
+.ccard{margin-top:18px;background:#fff;border-radius:22px;border:2px solid var(--tinta);overflow:hidden}
+.ccard .envio{margin:0;border:0;border-radius:0;background:none;padding:22px 18px 22px}
+.zonas{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:2px dashed #ecd6e0;background:#fdf5f8}
+.zonas button{display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px/1.2 var(--tit);padding:16px 10px 15px;color:var(--suave);transition:color .2s ease}
+.zonas button svg{flex:none;width:22px;height:22px;transition:transform .3s var(--ease)}
+.zonas button[aria-selected="true"]{color:var(--fram)}
+.zonas button[aria-selected="true"] svg{transform:rotate(-8deg) scale(1.08)}
+.zonas button:focus-visible{outline:3px solid var(--tinta);outline-offset:-5px;border-radius:12px}
+.zonas .hilo{position:absolute;left:0;bottom:-2px;width:50%;height:4px;pointer-events:none;transition:transform .32s var(--ease)}
+.zonas .hilo::before{content:"";position:absolute;inset:0 18%;border-radius:4px;background:var(--fram)}
+.zonas[data-on="1"] .hilo{transform:translateX(100%)}
 .pasos{list-style:none;display:grid}
-.pasos li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:12px 0;border-top:1.5px dashed #e3d2da}
-.pasos li:first-child{border-top:0}
-.pasos .n{font:800 24px/1 var(--tit);color:var(--fram)}
+.pasos li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:10px 0 14px}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:16px;top:46px;bottom:-8px;border-left:2px dashed var(--fram);opacity:.55;transform-origin:top}
+.pasos .n{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--tit);color:var(--fram);background:var(--rosa);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--fram)}
+.pasos li.cambia .n{background:var(--fram);color:#fff}
+.entra .pasos li{animation:pasoIn .34s var(--ease) both;animation-delay:calc(var(--i) * 55ms)}
+.entra .pasos li:not(:last-child)::after{animation:hiloIn .4s var(--ease) both;animation-delay:calc(var(--i) * 55ms + 120ms)}
+.entra .adc.solo{animation:recibo .42s var(--ease) both .1s}
+@keyframes pasoIn{from{opacity:0;transform:translateX(-10px)}}
+@keyframes hiloIn{from{transform:scaleY(0)}}
+@keyframes recibo{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px) rotate(-1deg)}}
+.adc.solo{transform:rotate(-1deg)}
+.adc.solo>span:first-child{font:800 15px var(--tit);color:var(--tinta)}
 .pasos h3{font:800 18px var(--tit)}
 .pasos p{font:600 15px/1.45 var(--txt);color:var(--suave)}
 .encargo{margin-top:12px;background:#fff4d1;color:#6b4a00;border-radius:14px;padding:12px 14px;font:700 14px/1.45 var(--txt)}
-.zonas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px;max-width:560px;background:#f3e3ea;border-radius:999px;padding:5px}
-.zonas button{font:800 15px/1.2 var(--tit);padding:12px 10px;border-radius:999px;color:var(--fram2);transition:background-color .2s ease,color .2s ease,transform .16s var(--ease)}
-.zonas button:active{transform:scale(.97)}
-.zonas button[aria-selected="true"]{background:var(--fram);color:#fff;box-shadow:0 6px 12px -8px rgba(142,15,67,.8)}
-.zonas button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
-.zonas+.envio,.zonas~.envio{margin-top:14px}
-.envio[role=tabpanel]:not([hidden]){animation:zona .22s var(--ease)}
-@keyframes zona{from{opacity:0;transform:translateY(6px)}}
-.adc.solo{transform:rotate(-1deg)}
-.adc.solo>span:first-child{font:800 15px var(--tit);color:var(--tinta)}
 .adel{margin-top:16px}
 .adel h3{font:800 18px var(--tit)}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -525,13 +535,15 @@ function comoComprar(){
  const enc = fx(T('Texto por encargo')), cx = fx(T('Cancelación')), bw = fx(T('Botón escríbenos'));
  const np = Math.max(...ZONAS.map(z => z.pasos.length)), sub2 = sub.replace(/\d+(\s*pasos)/i, np + '$1');
  let h = `<h2 class="h2">${fx(T('Título cómo comprar')) || '¿Cómo comprar?'}</h2>${sub2 ? `<p class="sub">${sub2}</p>` : ''}`;
- h += `<div class="zonas" role="tablist" aria-label="¿Desde dónde compras?">${ZONAS.map((z, i) => `<button type="button" role="tab" id="zt-${z.id}" aria-controls="zp-${z.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-zona="${z.id}">${z.nom}</button>`).join('')}</div>`;
+ const ICO = {piura: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>', prov: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/><path d="m7.8 5.3 8.5 4.5"/></svg>'};
+ h += `<div class="ccard"><div class="zonas" role="tablist" aria-label="¿Desde dónde compras?" data-on="0">${ZONAS.map((z, i) => `<button type="button" role="tab" id="zt-${z.id}" aria-controls="zp-${z.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-zona="${z.id}">${ICO[z.id]}<span>${z.nom}</span></button>`).join('')}<span class="hilo" aria-hidden="true"></span></div>`;
  h += ZONAS.map((z, i) => { const pc = fx(T(z.recibo + ' porcentaje')), dt = fx(T(z.recibo + ' detalle'));
-  return `<div class="envio" role="tabpanel" id="zp-${z.id}" aria-labelledby="zt-${z.id}"${i ? ' hidden' : ''}><div><ol class="pasos">${z.pasos.map((x, k) => `<li><span class="n">${k + 1}</span><div><h3>${x[0]}</h3>${x[1] ? `<p>${x[1]}</p>` : ''}</div></li>`).join('')}</ol>${enc ? `<p class="encargo">${enc}</p>` : ''}</div>
-  <div class="adel">${pc ? `<div class="adc solo"><span>${fx(T('Título adelanto')) || '¿Cuánto pagas para empezar?'}</span><b>${pc}</b><span>${dt}</span></div>` : ''}${cx ? `<p class="adx">${cx}</p>` : ''}${w && bw ? `<a class="btn wa" style="width:100%;margin-top:14px" href="${esc(w)}" target="_blank" rel="noopener">${ICON_WA}${bw}</a>` : ''}</div></div>`; }).join('');
+  return `<div class="envio" role="tabpanel" id="zp-${z.id}" aria-labelledby="zt-${z.id}"${i ? ' hidden' : ''}><div><ol class="pasos">${z.pasos.map((x, k) => `<li style="--i:${k}"${k >= 2 ? ' class="cambia"' : ''}><span class="n">${k + 1}</span><div><h3>${x[0]}</h3>${x[1] ? `<p>${x[1]}</p>` : ''}</div></li>`).join('')}</ol>${enc ? `<p class="encargo">${enc}</p>` : ''}</div>
+  <div class="adel">${pc ? `<div class="adc solo"><span>${fx(T('Título adelanto')) || '¿Cuánto pagas para empezar?'}</span><b>${pc}</b><span>${dt}</span></div>` : ''}${cx ? `<p class="adx">${cx}</p>` : ''}${w && bw ? `<a class="btn wa" style="width:100%;margin-top:14px" href="${esc(w)}" target="_blank" rel="noopener">${ICON_WA}${bw}</a>` : ''}</div></div>`; }).join('') + '</div>';
  $('#comprar').innerHTML = h; $('#comprar').hidden = false;
  const tabs = [...document.querySelectorAll('#comprar [role=tab]')];
- const ir = t => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#zp-' + b.dataset.zona).hidden = !on; }); requestAnimationFrame(dibujarCinta); };
+ const ir = t => { if (t.getAttribute('aria-selected') === 'true') return; tabs.forEach((b, k) => { const on = b === t, pn = $('#zp-' + b.dataset.zona); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; pn.hidden = !on; if (on) { $('#comprar .zonas').dataset.on = k; pn.classList.remove('entra'); void pn.offsetWidth; pn.classList.add('entra'); } }); requestAnimationFrame(dibujarCinta); };
+ const p0 = $('#zp-piura'); if (p0 && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { p0.classList.add('entra'); io.disconnect(); } }, {threshold: .25}); io.observe(p0); }
  tabs.forEach((t, i) => { t.addEventListener('click', () => ir(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; ir(n); n.focus(); }); });
 }
 function opiniones(){ const op = (B.opiniones || []).filter(o => o && (o.t || o.f)); if (!op.length) return;
