@@ -70,10 +70,12 @@ a{color:inherit}
 .sorpresa button{font:800 14px var(--txt);padding:9px 16px;border-radius:999px;background:var(--sup);color:var(--fram2);box-shadow:inset 0 0 0 2px var(--linea)}
 .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acc .btn{flex:1 1 200px}
-.confia{display:grid;gap:8px;margin-top:14px;background:var(--sup);border-radius:20px;padding:14px 16px}
-.confia p{display:flex;gap:10px;align-items:flex-start;font:700 14px/1.4 var(--txt);color:#3a2a32}
-.confia i{width:30px;height:30px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
-.voz{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--sup);border-radius:20px;padding:12px 16px}
+.confia{position:relative;display:grid;margin-top:16px;background:#fbf4e8;padding:12px 18px 12px 30px;border-radius:3px;box-shadow:0 6px 12px -9px rgba(60,30,10,.5);transform:rotate(-.6deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10px 50%)}
+.confia::before{content:"";position:absolute;inset:6px 6px 6px 16px;border:1.5px dashed #c9a98a;border-radius:2px;pointer-events:none}
+.confia p{position:relative;font:700 14px/1.4 var(--txt);color:#4a3426;padding:7px 0 7px 18px}
+.confia p+p{border-top:1.5px dashed #e3cfba}
+.confia p::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 50%,#fbf4e8 1.2px,transparent 1.6px),radial-gradient(circle at 68% 50%,#fbf4e8 1.2px,transparent 1.6px),var(--fram)}
+.voz{display:flex;gap:12px;align-items:center;margin-top:18px;padding:4px 0 4px 14px;border-left:2px dashed var(--fram)}
 .voz .ini{width:46px;height:46px;border-radius:50%;background:var(--fram);color:#fff;display:grid;place-items:center;font:400 24px var(--swash);flex:none}
 .voz p{font:400 18px/1.3 var(--swash)}
 .voz small{display:block;font:700 12px var(--txt);color:var(--suave);margin-top:3px}
@@ -159,7 +161,9 @@ section[id]{scroll-margin-top:18px}
 .adel{margin-top:16px}
 .adel h3{font:800 18px var(--tit)}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.adc{border:2px solid var(--linea);border-radius:16px;padding:12px}
+.adc{background:#fdf1e2;padding:12px 14px 22px;box-shadow:0 8px 14px -12px rgba(0,0,0,.45);transform:rotate(-1deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.adc+.adc{transform:rotate(1deg)}
+.adc b{border-top:1.5px dashed #e3c9ae;border-bottom:1.5px dashed #e3c9ae;padding:4px 0;margin:6px 0}
 .adc span{display:block;font:700 13px var(--txt);color:var(--suave)}
 .adc b{display:block;font:800 28px/1.1 var(--tit);color:var(--fram)}
 .adx{font:700 14px/1.45 var(--txt);margin-top:10px}
@@ -323,12 +327,12 @@ var DATA = <?!= datos ?>;
   <section class="hero" aria-labelledby="hTit">
    <div class="texto">
     <h1 id="hTit"></h1>
-    <div class="para" role="group" aria-label="¿Para quién es?"><button type="button" data-para="regalo" aria-pressed="true">🎁 Para regalar</button><button type="button" data-para="mi" aria-pressed="false">💛 Para mí</button></div>
+    <div class="para" role="group" aria-label="¿Para quién es?"><button type="button" data-para="regalo" aria-pressed="true">Para regalar</button><button type="button" data-para="mi" aria-pressed="false">Para mí</button></div>
     <p class="lema" id="hLema" aria-live="polite"></p>
    </div>
    <div class="caja-col">
     <div class="regalo" id="regalo"></div>
-    <div class="sorpresa"><button type="button" class="pulsa" id="sorpresa">🎁 Sorpréndeme con un favorito</button></div>
+    <div class="sorpresa"><button type="button" class="pulsa" id="sorpresa">Sorpréndeme con un favorito</button></div>
    </div>
    <div class="texto">
     <div class="acc"><a class="btn wa" id="hWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.2a.5.5 0 0 0 0-.4c-.1-.1-.5-1.3-.7-1.7s-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.6 4.6 0 0 0 1 2.4 10.4 10.4 0 0 0 4 3.5c1.5.6 2 .7 2.8.6a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3Z"/></svg><span id="hWaT">Pedir por WhatsApp</span></a><a class="btn suave" href="#catalogo" id="hVer">Ver tejidos</a></div>
@@ -355,7 +359,7 @@ var DATA = <?!= datos ?>;
 
 <div class="legal" id="legal" hidden><div class="lbar"><button type="button" class="btn suave" id="lback">← Volver al catálogo</button></div><div class="in" id="legw"></div></div>
 <dialog class="ficha" id="dv" aria-labelledby="dvT"></dialog>
-<div class="barra fuera" id="barra"><button type="button" class="t" id="fab">¿No lo encuentras? Te lo tejemos ✨</button><a class="btn wa" id="barWa" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="barra fuera" id="barra"><button type="button" class="t" id="fab">¿No lo encuentras? Te lo tejemos</button><a class="btn wa" id="barWa" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script>
 {
@@ -397,8 +401,8 @@ function portada(){
  if (w) { $('#hWa').href = w; $('#barWa').href = w; $('#hWaT').textContent = fx(T('Botón pedir')) || 'Pedir por WhatsApp'; } else { $('#hWa').hidden = true; $('#barWa').hidden = true; }
  // confianza: todo sale de la pestaña Marca
  const env = String(B.envios || '').split('.')[0];
- const fil = [['💳', B.pago ? 'Pagas con ' + B.pago.replace(/\.$/, '') : ''], ['🚚', env], ['↩️', String(T('Cancelación')).replace(/^\W+\s*/, '')]].filter(x => x[1]);
- $('#confia').innerHTML = fil.map(x => `<p><i aria-hidden="true">${x[0]}</i><span>${esc(x[1])}</span></p>`).join(''); if (!fil.length) $('#confia').hidden = true;
+ const fil = [B.pago ? 'Pagas con ' + B.pago.replace(/\.$/, '') : '', env, String(T('Cancelación')).replace(/^\W+\s*/, '')].filter(Boolean);
+ $('#confia').innerHTML = fil.map(x => `<p>${esc(x)}</p>`).join(''); if (!fil.length) $('#confia').hidden = true;
  const op = (B.opiniones || []).find(o => o && o.t);
  if (op) { const t = String(op.t), k = Math.max(t.lastIndexOf(' - '), t.lastIndexOf(' – ')), tx = k > 0 ? t.slice(0, k) : t, nm = k > 0 ? t.slice(k + 3).trim() : '';
   $('#voz').hidden = false; $('#voz').innerHTML = (op.f ? `<img src="${esc(sz(op.f, 120))}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover" referrerpolicy="no-referrer">` : `<span class="ini" aria-hidden="true">${esc((nm || '♥').charAt(0))}</span>`) + `<p>“${esc(tx.trim())}”${nm ? `<small>${esc(nm)}, cliente</small>` : ''}</p>`; }
@@ -453,7 +457,7 @@ function chips(){ const cs = ['Todos', ...new Set(P.map(p => p.cat))];
  $('#chips').innerHTML = cs.map(c => `<button class="chip" type="button" aria-pressed="${c === filtro}" data-c="${esc(c)}">${esc(c === 'Todos' ? (T('Filtro todos') || 'Todos') : c)}</button>`).join(''); }
 function grilla(){ const s = N(q);
  const l = P.map((p, i) => [p, i]).filter(([p]) => (filtro === 'Todos' || p.cat === filtro) && (!s || N(p.nombre + ' ' + p.desc + ' ' + p.cat).includes(s))).sort((a, b) => (b[0].destacado - a[0].destacado) || (a[1] - b[1]));
- if (!l.length) { $('#grid').innerHTML = `<div class="grid"><div class="vacio">${s && B.whatsapp ? `No encontramos «${esc(q.trim())}»… ¡pero te lo podemos tejer!<br><button class="btn wa" type="button" style="margin-top:12px" data-pide="${esc(q.trim())}">✨ Pedirlo personalizado</button>` : 'No hay productos con ese filtro.'}</div></div>`; requestAnimationFrame(dibujarCinta); return; }
+ if (!l.length) { $('#grid').innerHTML = `<div class="grid"><div class="vacio">${s && B.whatsapp ? `No encontramos «${esc(q.trim())}»… ¡pero te lo podemos tejer!<br><button class="btn wa" type="button" style="margin-top:12px" data-pide="${esc(q.trim())}">Pedirlo personalizado</button>` : 'No hay productos con ese filtro.'}</div></div>`; requestAnimationFrame(dibujarCinta); return; }
  if (s || filtro !== 'Todos') { $('#grid').innerHTML = `<div class="grid">${l.map(tarjeta).join('')}</div>`; requestAnimationFrame(dibujarCinta); return; }
  const F = B.frases || {}, cats = [...new Set(l.map(x => x[0].cat))];
  $('#grid').innerHTML = cats.map(c => `<section class="grupo"><h3>${esc(c)}</h3>${F[N(c)] ? `<p class="sub">${esc(F[N(c)])}</p>` : ''}<div class="grid">${l.filter(x => x[0].cat === c).map(tarjeta).join('')}</div></section>`).join('');
@@ -575,7 +579,7 @@ function barra(){ const b = $('#barra'), s = $('#pide'); if (!('IntersectionObse
 try {
  portada(); temporada(); chips(); grilla(); comoComprar(); opiniones(); personalizado(); pie(); legal(); barra();
  $('#q').placeholder = T('Texto del buscador') || 'Buscar producto…'; $('#ttl').textContent = B.titulo || 'Nuestros tejidos';
- const ftx = fx(T('Botón flotante')); if (ftx) $('#fab').innerHTML = ftx;
+ const ftx = fx(String(T('Botón flotante')).replace(/\s*✨\s*/g, ' ').trim()); if (ftx) $('#fab').innerHTML = ftx;
  document.addEventListener('click', e => {
   if (e.target.closest('#lback')) { cerrarLegal(); return; }
   if (e.target.closest('#dx')) { $('#dv').close(); return; }
