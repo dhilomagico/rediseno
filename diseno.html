@@ -88,7 +88,8 @@ a{color:inherit}
 .temporada{margin-top:30px}
 .sello{position:relative;padding:10px;background:radial-gradient(circle,var(--rosa) 7px,transparent 7.5px) -8px -8px/16px 16px,var(--c1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.1))}
 .sello .in{position:relative;overflow:hidden;background:var(--c0);border:2px solid var(--c2);padding:18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.sello .motivo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.sello .in>.fila{grid-column:1/-1;position:relative;margin:2px -18px -18px;padding:16px 18px 22px;scroll-padding-left:18px}
+.sello .motivo{position:absolute;left:0;top:0;width:100%;height:190px;pointer-events:none;opacity:.6}
 .sello h2{position:relative;font:400 clamp(28px,6vw,40px)/1.02 var(--swash);color:var(--c3)}
 .sello p{position:relative;font:600 15px/1.45 var(--txt);color:#5a4a52;margin-top:6px}
 .cal{position:relative;width:104px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 10px 16px -10px rgba(0,0,0,.45);transform:rotate(4deg)}
@@ -121,6 +122,13 @@ a{color:inherit}
 .tj{position:relative;cursor:pointer;text-align:left}
 .tj .ph{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#f6e6ee}
 .tj .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.tj .rl{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tj .rl::-webkit-scrollbar{display:none}
+.tj .rl img{flex:none;scroll-snap-align:start;scroll-snap-stop:always}
+.pts{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.pts button{pointer-events:auto;width:18px;height:18px;display:grid;place-items:center}
+.pts button::before{content:"";width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.65);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:width .2s var(--ease),background-color .2s ease}
+.pts button[aria-current="true"]::before{width:16px;background:#fff}
 @media (hover:hover) and (pointer:fine){.tj:hover .ph img{transform:scale(1.04)}}
 .badges{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:4px}
 .bd{font:800 11px var(--txt);border-radius:999px;padding:3px 8px;background:#fff;color:var(--tinta)}
@@ -229,8 +237,9 @@ dialog.ficha[open]::backdrop{background:rgba(42,19,32,.45)}
 .ficha .asa{width:44px;height:5px;border-radius:9px;background:#e6d5dd;margin:10px auto 0}
 .ficha .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font:800 20px var(--txt);z-index:3}
 .gal{position:relative;margin:10px 14px 0;border-radius:20px;overflow:hidden;background:#f6e6ee}
-.gal .trk{display:flex;transition:transform .35s var(--ease)}
-.gal .trk img{flex:none;width:100%;aspect-ratio:1;object-fit:cover}
+.gal{transition:height .3s var(--ease)}
+.gal .trk{display:flex;align-items:flex-start;transition:transform .35s var(--ease)}
+.gal .trk img{flex:none;width:100%;height:auto;max-height:min(62dvh,680px);object-fit:contain}
 .gal .nav{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,255,255,.9);font:800 22px/1 var(--txt);display:grid;place-items:center}
 .gal .prev{left:10px}.gal .next{right:10px}
 .minis{display:flex;gap:8px;margin:8px 14px 0;overflow-x:auto;scrollbar-width:none}
@@ -426,7 +435,7 @@ function temporada(){
  if (!B.destTit) return;
  const tema = temaDe(), f = fechaDe(), dc = String(B.destCat || '').split(',').map(N).filter(Boolean);
  const ps = P.map((p, i) => [p, i]).filter(x => dc.includes(N(x[0].cat))).sort((a, b) => (b[0].destacado - a[0].destacado) || (a[1] - b[1]));
- $('#temporada').innerHTML = `<div class="sello t-${tema}"><div class="in"><svg class="motivo" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOTIVO[tema]}</svg><div><h2>${esc(B.destTit)} ${esc(B.destIcono || '')}</h2>${B.destFrase ? `<p>${esc(B.destFrase)}</p>` : ''}${!f && B.destAviso ? `<p><b>${esc(B.destAviso)}</b></p>` : ''}</div>${f ? `<div class="cal" aria-label="${esc(B.destAviso || 'Último día de pedidos: ' + f.d + ' de ' + MESES[f.m])}"><div class="mes">${MESES[f.m].toUpperCase()}</div><div class="dia">${f.d}</div><div class="cnota">último día de pedidos</div></div>` : ''}</div></div>${ps.length ? `<div class="fila">${ps.map(tarjeta).join('')}</div>` : ''}`;
+ $('#temporada').innerHTML = `<div class="sello t-${tema}"><div class="in"><svg class="motivo" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOTIVO[tema]}</svg><div><h2>${esc(B.destTit)} ${esc(B.destIcono || '')}</h2>${B.destFrase ? `<p>${esc(B.destFrase)}</p>` : ''}${!f && B.destAviso ? `<p><b>${esc(B.destAviso)}</b></p>` : ''}</div>${f ? `<div class="cal" aria-label="${esc(B.destAviso || 'Último día de pedidos: ' + f.d + ' de ' + MESES[f.m])}"><div class="mes">${MESES[f.m].toUpperCase()}</div><div class="dia">${f.d}</div><div class="cnota">último día de pedidos</div></div>` : ''}${ps.length ? `<div class="fila">${ps.map(tarjeta).join('')}</div>` : ''}</div></div>`;
  $('#temporada').hidden = false;
 }
 
@@ -435,8 +444,10 @@ function precioCard(p){ const o = p.ops || [], pr = o.map(x => x.p).filter(x => 
  if (pr.length > 1 && Math.min(...pr) !== Math.max(...pr)) return '<small>desde</small> ' + dinero(Math.min(...pr));
  return dinero(p.precio) + (p.antes && !o.length ? ' <s>' + dinero(p.antes) + '</s>' : ''); }
 function etiquetas(p){ let s = ''; if (p.destacado) s += `<span class="bd star">${esc(T('Etiqueta favorito') || 'Favorito')}</span>`; if (p.stock !== 'Disponible') s += `<span class="bd${p.stock === 'Agotado' ? ' out' : ''}">${esc(p.stock)}</span>`; if ((p.caja || []).length && p.stock !== 'Agotado') s += `<span class="bd box">${esc(T('Etiqueta cajita') || '🎁 Con cajita')}</span>`; return s ? `<span class="badges">${s}</span>` : ''; }
-function tarjeta([p, i]){ const f = fotos(p)[0];
- return `<article class="tj" data-i="${i}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}"><div class="ph">${f ? `<img src="${esc(sz(f, 600))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${etiquetas(p)}</div><div class="tag"><b>${esc(p.nombre)}</b><span class="precio">${precioCard(p)}</span><span class="ver">Ver y pedir</span></div></article>`; }
+function tarjeta([p, i]){ const fs = fotos(p).slice(0, 6), n = fs.length;
+ const im = n ? `<div class="rl">${fs.map(u => `<img src="${esc(sz(u, 600))}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : '';
+ const pt = n > 1 ? `<div class="pts">${fs.map((u, j) => `<button type="button" data-f="${j}" aria-label="Foto ${j + 1} de ${n}" aria-current="${j === 0}"></button>`).join('')}</div>` : '';
+ return `<article class="tj" data-i="${i}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}"><div class="ph">${im}${etiquetas(p)}${pt}</div><div class="tag"><b>${esc(p.nombre)}</b><span class="precio">${precioCard(p)}</span><span class="ver">Ver y pedir</span></div></article>`; }
 function chips(){ const cs = ['Todos', ...new Set(P.map(p => p.cat))];
  $('#chips').innerHTML = cs.map(c => `<button class="chip" type="button" aria-pressed="${c === filtro}" data-c="${esc(c)}">${esc(c === 'Todos' ? (T('Filtro todos') || 'Todos') : c)}</button>`).join(''); }
 function grilla(){ const s = N(q);
@@ -464,7 +475,7 @@ function ver(p){ cur = p; conCaja = false; const o = p.ops || [], im = fotos(p),
   ${(p.caja || []).length && p.stock !== 'Agotado' ? `<div class="cajita">${p.fotoCaja && p.fotoCaja.indexOf(H) === 0 ? `<img src="${esc(sz(p.fotoCaja, 300))}" alt="Caja de regalo" referrerpolicy="no-referrer">` : '<span class="ci" aria-hidden="true"></span>'}<div><h4>${fx(T('Caja título')) || '¡Llévalo listo para regalar!'}</h4><p>${fx(T('Caja frase'))}</p><button class="cbtn" type="button" id="cbtn" aria-pressed="false"></button></div></div>` : ''}
   ${B.whatsapp && p.stock !== 'Agotado' ? `<div class="msg"><small>ASÍ LLEGA TU MENSAJE</small><span id="dmsg"></span></div><a class="btn wa" id="dwa" target="_blank" rel="noopener">${ICON_WA}${fx(T('Botón pedir')) || 'Pedir por WhatsApp'}</a>` : ''}
   ${B.whatsapp && T('Botón personalízalo') ? `<button class="dpers" type="button" id="dpers">${fx(T('Botón personalízalo'))}</button>` : ''}</div></div>`;
- $('#dv').showModal(); elegir(0); $('#dv').querySelector('.scroll').scrollTop = 0; }
+ $('#dv').showModal(); elegir(0); $('#dv').querySelector('.scroll').scrollTop = 0; $('#dv').querySelectorAll('.gal img').forEach(im => im.addEventListener('load', altoGal)); altoGal(); }
 function elegir(j){ const p = cur; if (!p) return; const o = (p.ops || [])[j]; cur._j = j; const k = cajaDe(p, o), base = o && o.p != null ? o.p : p.precio;
  document.querySelectorAll('#dv .opt').forEach((b, i) => b.setAttribute('aria-pressed', i === j ? 'true' : 'false'));
  $('#dp').innerHTML = conCaja && k && base != null ? dinero(base + k.p) : (o && o.p != null ? dinero(o.p) : dinero(p.precio) + (p.antes ? ' <s>' + dinero(p.antes) + '</s>' : ''));
@@ -473,7 +484,8 @@ function elegir(j){ const p = cur; if (!p) return; const o = (p.ops || [])[j]; c
  if (cb && k) { cb.setAttribute('aria-pressed', conCaja ? 'true' : 'false'); cb.textContent = conCaja ? '✓ Caja agregada (+' + dinero(k.p) + ')' : '＋ Agregar caja ' + dinero(k.p); }
  const cu = $('#dcu'); if (o && o.u > 1 && o.p != null) { cu.hidden = false; cu.textContent = dinero(o.p / o.u) + ' c/u'; } else cu.hidden = true;
  const m = msgProducto(p, o, conCaja ? k : null); if ($('#dmsg')) $('#dmsg').textContent = m; const a = $('#dwa'); if (a) a.href = wa(m); }
-function irFoto(i){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk'); if (!trk) return; const n = trk.children.length; if (n < 2) return; i = ((i % n) + n) % n; g.dataset.k = i; trk.style.transform = 'translateX(' + (-100 * i) + '%)'; document.querySelectorAll('#dv .minis button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false')); }
+function altoGal(){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk'); if (!trk) return; const im = trk.children[+g.dataset.k || 0]; if (im && im.complete && im.naturalWidth) g.style.height = im.getBoundingClientRect().height + 'px'; }
+function irFoto(i){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk'); if (!trk) return; const n = trk.children.length; if (n < 2) return; i = ((i % n) + n) % n; g.dataset.k = i; trk.style.transform = 'translateX(' + (-100 * i) + '%)'; altoGal(); document.querySelectorAll('#dv .minis button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false')); }
 
 /* ---------- Cómo comprar y opiniones ---------- */
 function comoComprar(){
@@ -577,6 +589,7 @@ try {
   const nb = e.target.closest('#dv .nav'); if (nb) { const g = $('#dv .gal'); irFoto(+g.dataset.k + (nb.classList.contains('next') ? 1 : -1)); return; }
   const mb = e.target.closest('#dv .minis button'); if (mb) { irFoto(+mb.dataset.j); return; }
   const c = e.target.closest('.chip'); if (c) { filtro = c.dataset.c; chips(); grilla(); return; }
+  const pb = e.target.closest('.pts button'); if (pb) { const rl = pb.closest('.ph').querySelector('.rl'); rl.scrollTo({left: rl.clientWidth * +pb.dataset.f, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
   const k = e.target.closest('.tj, .hecho'); if (k) ver(P[+k.dataset.i]);
  });
  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#legal').hidden) cerrarLegal(); if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('tj')) e.target.click(); });
@@ -584,7 +597,9 @@ try {
  $('#dv').addEventListener('keydown', e => { if (e.key === 'ArrowRight') irFoto(+($('#dv .gal') || {dataset:{k:0}}).dataset.k + 1); if (e.key === 'ArrowLeft') irFoto(+($('#dv .gal') || {dataset:{k:0}}).dataset.k - 1); });
  let tx = null, ty = 0; $('#dv').addEventListener('touchstart', e => { if (e.target.closest('.gal')) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, {passive: true});
  $('#dv').addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) irFoto(+$('#dv .gal').dataset.k + (dx < 0 ? 1 : -1)); tx = null; }, {passive: true});
+ document.addEventListener('scroll', e => { const rl = e.target.closest && e.target.closest('.rl'); if (!rl) return; const k = Math.round(rl.scrollLeft / rl.clientWidth); rl.parentNode.querySelectorAll('.pts button').forEach((b, j) => b.setAttribute('aria-current', j === k ? 'true' : 'false')); }, {capture: true, passive: true});
  $('#q').addEventListener('input', e => { q = e.target.value; grilla(); });
+ addEventListener('resize', altoGal);
  const pf = $('#perf'); if (pf) pf.addEventListener('submit', enviarPedido);
  addEventListener('scroll', coser, {passive: true}); addEventListener('resize', () => requestAnimationFrame(dibujarCinta));
  addEventListener('load', () => requestAnimationFrame(dibujarCinta)); setTimeout(dibujarCinta, 1200); requestAnimationFrame(dibujarCinta);
