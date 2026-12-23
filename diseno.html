@@ -147,6 +147,26 @@ section[id]{scroll-margin-top:18px}
 .tag .ver{display:block;text-align:center;background:var(--wa);color:#fff;border-radius:999px;font:800 13px var(--txt);padding:9px 6px;margin-top:9px;white-space:nowrap}
 .vacio{grid-column:1/-1;background:var(--sup);border-radius:20px;padding:22px;text-align:center;font:700 16px var(--txt)}
 
+/* ---------- Materiales y cuidado ---------- */
+.cuida{margin-top:56px;display:grid;gap:30px}
+.cuida .h2{font-size:clamp(30px,5.4vw,40px)}
+.muestras,.simbolos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:18px}
+.muestras li,.simbolos li{text-align:center;display:grid;justify-items:center;align-content:start;gap:4px}
+.muestras svg{width:84px;height:84px;filter:drop-shadow(0 8px 8px rgba(80,40,20,.16))}
+.muestras li:nth-child(1) svg{transform:rotate(-6deg)}.muestras li:nth-child(2) svg{transform:rotate(5deg)}.muestras li:nth-child(3) svg{transform:rotate(-3deg)}
+.muestras b{font:800 15px/1.2 var(--tit);color:var(--tinta);margin-top:6px}
+.muestras span{font:600 13px/1.35 var(--txt);color:var(--suave)}
+.puntada{height:0;border-top:2px dashed #e6c3d3}
+.simbolos svg{width:58px;height:58px;color:var(--fram)}
+.simbolos span{font:700 14px/1.35 var(--txt);color:var(--tinta);max-width:16ch}
+.cuida .sub{margin-top:4px}
+.cuida.ver .muestras li,.cuida.ver .simbolos li{animation:muestra .5s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+.cuida.ver .simbolos li{animation-delay:calc(var(--i) * 70ms + 220ms)}
+@keyframes muestra{from{opacity:0;transform:translateY(12px) scale(.94)}}
+@media (min-width:860px){
+ .cuida{grid-template-columns:1fr auto 1fr;gap:0 40px;align-items:start}
+ .puntada{width:0;height:100%;min-height:200px;border-top:0;border-left:2px dashed #e6c3d3}
+}
 /* ---------- Cómo comprar (etiqueta de envío) ---------- */
 .comprar{margin-top:50px}
 .envio{position:relative;margin-top:18px;background:#fff;border-radius:22px;padding:20px 18px;border:2px solid var(--tinta)}
@@ -369,6 +389,7 @@ var DATA = <?!= datos ?>;
    <div id="grid"></div>
   </section>
 
+  <section class="cuida" id="materiales" hidden></section>
   <section class="comprar" id="comprar" hidden></section>
   <section class="opiniones" id="opiniones" hidden></section>
   <section class="pide" id="pide" hidden></section>
@@ -512,6 +533,26 @@ function elegir(j){ const p = cur; if (!p) return; const o = (p.ops || [])[j]; c
 function altoGal(){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk'); if (!trk) return; const im = trk.children[+g.dataset.k || 0]; if (im && im.complete && im.naturalWidth) g.style.height = im.getBoundingClientRect().height + 'px'; }
 function irFoto(i){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk'); if (!trk) return; const n = trk.children.length; if (n < 2) return; i = ((i % n) + n) % n; g.dataset.k = i; trk.style.transform = 'translateX(' + (-100 * i) + '%)'; altoGal(); document.querySelectorAll('#dv .minis button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false')); }
 
+/* ---------- Materiales y cuidado ---------- */
+const DIBUJO = {
+ algodon: '<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="44" r="30" fill="#f4e8d2"/><g fill="none" stroke="#c9a582" stroke-width="2" stroke-linecap="round"><path d="M16 36c14-6 38-4 52 8"/><path d="M14 48c16-8 40-6 54 6"/><path d="M20 62c12-7 30-7 42 0"/><path d="M28 18c-6 14-6 36 4 52"/><path d="M44 14c-8 18-6 40 8 58"/></g><path d="M68 60c6 4 9 10 10 16" fill="none" stroke="#c9a582" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ chenille: '<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 12c5 0 7 4 11 4s7-2 10 1 1 7 4 10 6 4 6 9-4 6-4 10 3 7 0 11-7 2-10 5-3 7-8 8-7-3-11-3-7 4-11 2-3-6-7-8-8-1-10-5 2-7 1-11-6-6-4-10 6-4 7-8-1-8 3-10 7 0 10-2 4-5 9-5Z" fill="#f7bcd2"/><g fill="#e98fb2"><circle cx="30" cy="34" r="2.6"/><circle cx="44" cy="28" r="2.6"/><circle cx="56" cy="38" r="2.6"/><circle cx="36" cy="48" r="2.6"/><circle cx="50" cy="52" r="2.6"/><circle cx="28" cy="58" r="2.4"/><circle cx="60" cy="56" r="2.4"/><circle cx="42" cy="62" r="2.4"/></g><path d="M66 64c5 3 8 8 9 14" fill="none" stroke="#e98fb2" stroke-width="4" stroke-linecap="round"/></svg>',
+ cinta: '<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="18" y="14" width="48" height="8" rx="3" fill="#a8733c"/><rect x="18" y="62" width="48" height="8" rx="3" fill="#a8733c"/><rect x="24" y="22" width="36" height="40" fill="#d9a466"/><g stroke="#c98f52" stroke-width="2"><path d="M24 30h36M24 38h36M24 46h36M24 54h36"/></g><path d="M60 50c8 2 12 8 10 16l-4 8-3-6-6 2 3-9c2-5 1-8 0-11Z" fill="#c2185b"/></svg>'};
+const SIMBOLO = {
+ mano: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22l6 32h36l6-32"/><path d="M8 22c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0"/><path d="M27 44V30a3 3 0 0 1 6 0v8M33 36v-9a3 3 0 0 1 6 0v11M39 37v-6a3 3 0 0 1 6 0v9c0 6-4 10-10 10h-2c-4 0-7-2-9-6l-4-6a3 3 0 0 1 5-3l2 3"/></svg>',
+ exprimir: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 32c6-8 12 8 18 0s12 8 18 0 8-6 8-6"/><path d="M10 32c0-6 4-10 8-10M54 26c0 6-4 10-8 10"/><path d="M14 14l36 36M50 14 14 50"/></svg>',
+ plano: '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="10" width="44" height="44" rx="3"/><path d="M20 32h24"/></svg>'};
+function materiales(){
+ const lin = k => String(T(k) || '').split('\n').map(l => l.split('|')).filter(x => x[0].trim());
+ let mats = lin('Materiales'); if (!mats.length) mats = [['Hilo 100 % algodón', 'Amigurumis, flores y llaveros'], ['Chenille', 'Amigurumis, flores y llaveros'], ['Cintas', 'Carteras y bolsos']];
+ let cui = lin('Cuidado').map(x => x[0]); if (!cui.length) cui = ['Lávalos a mano con jabón suave', 'Sin exprimir', 'Déjalos secar en horizontal'];
+ const dib = n => { n = N(n); return n.indexOf('chenil') > -1 ? DIBUJO.chenille : n.indexOf('cint') > -1 ? DIBUJO.cinta : DIBUJO.algodon; };
+ const sim = (t, i) => { t = N(t); return t.indexOf('exprim') > -1 || t.indexOf('torc') > -1 ? SIMBOLO.exprimir : t.indexOf('horizont') > -1 || t.indexOf('secar') > -1 ? SIMBOLO.plano : t.indexOf('mano') > -1 || t.indexOf('lav') > -1 ? SIMBOLO.mano : [SIMBOLO.mano, SIMBOLO.exprimir, SIMBOLO.plano][i % 3]; };
+ const fr = fx(T('Frase cuidado')) || 'Para conservar tus amigurumis y carteras:';
+ $('#materiales').innerHTML = `<div><h2 class="h2">${fx(T('Título materiales')) || 'Con qué tejemos'}</h2><ul class="muestras">${mats.map((m, i) => `<li style="--i:${i}">${dib(m[0])}<b>${fx(m[0].trim())}</b>${m[1] ? `<span>${fx(m[1].trim())}</span>` : ''}</li>`).join('')}</ul></div><div class="puntada" aria-hidden="true"></div><div><h2 class="h2">${fx(T('Título cuidado')) || 'Para que te duren'}</h2><p class="sub">${fr}</p><ul class="simbolos">${cui.map((c, i) => `<li style="--i:${i}">${sim(c, i)}<span>${fx(c.trim())}</span></li>`).join('')}</ul></div>`;
+ const sc = $('#materiales'); sc.hidden = false;
+ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sc.classList.add('ver'); io.disconnect(); } }, {threshold: .2}); io.observe(sc); } else sc.classList.add('ver');
+}
 /* ---------- Cómo comprar y opiniones ---------- */
 function comoComprar(){
  const w = wa('Hola ' + B.nombre + '! Quiero hacer un pedido');
@@ -602,7 +643,7 @@ function cerrarLegal(){ $('#legal').hidden = true; document.body.style.overflow 
 let largo = 0;
 function dibujarCinta(){ const cont = $('#conCinta'), svg = $('#cinta'); if (!cont || !svg) return;
  const r = cont.getBoundingClientRect(), W = parseFloat(getComputedStyle(cont).paddingLeft) || 44, x = W * .5;
- const marcas = ['#confia', '#temporada', '#catalogo', '#comprar', '#opiniones', '#pide'].map(s => $(s)).filter(e => e && !e.hidden).map(e => e.getBoundingClientRect().top - r.top + 22);
+ const marcas = ['#confia', '#temporada', '#catalogo', '#materiales', '#comprar', '#opiniones', '#pide'].map(s => $(s)).filter(e => e && !e.hidden).map(e => e.getBoundingClientRect().top - r.top + 22);
  const caja = $('#regalo'); const cr = caja.getBoundingClientRect(); let y0 = cr.bottom - r.top - 8, x0 = Math.min(cr.left - r.left + cr.width * .54, W * 3);
  if (innerWidth >= 860) { x0 = x; y0 = Math.max(10, cr.top - r.top + cr.height * .5); }
  const H2 = cont.scrollHeight - 30; let d = `M${x0.toFixed(1)} ${y0.toFixed(1)} C ${x0} ${y0 + 60}, ${x} ${y0 + 40}, ${x} ${y0 + 110}`; let y = y0 + 110, lado = 1;
@@ -618,7 +659,7 @@ function barra(){ const b = $('#barra'), s = $('#pide'); if (!('IntersectionObse
  io.observe(document.querySelector('.hero')); if (s && !s.hidden) io.observe(s); io.observe(document.querySelector('footer')); }
 
 try {
- portada(); temporada(); chips(); grilla(); comoComprar(); opiniones(); personalizado(); pie(); legal(); barra();
+ portada(); temporada(); chips(); grilla(); materiales(); comoComprar(); opiniones(); personalizado(); pie(); legal(); barra();
  $('#q').placeholder = T('Texto del buscador') || 'Buscar producto…'; $('#ttl').textContent = B.titulo || 'Nuestros tejidos';
  const ftx = fx(String(T('Botón flotante')).replace(/\s*✨\s*/g, ' ').trim()); if (ftx) $('#fab').innerHTML = ftx;
  document.addEventListener('click', e => {
