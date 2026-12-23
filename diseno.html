@@ -157,6 +157,16 @@ section[id]{scroll-margin-top:18px}
 .pasos h3{font:800 18px var(--tit)}
 .pasos p{font:600 15px/1.45 var(--txt);color:var(--suave)}
 .encargo{margin-top:12px;background:#fff4d1;color:#6b4a00;border-radius:14px;padding:12px 14px;font:700 14px/1.45 var(--txt)}
+.zonas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px;max-width:560px;background:#f3e3ea;border-radius:999px;padding:5px}
+.zonas button{font:800 15px/1.2 var(--tit);padding:12px 10px;border-radius:999px;color:var(--fram2);transition:background-color .2s ease,color .2s ease,transform .16s var(--ease)}
+.zonas button:active{transform:scale(.97)}
+.zonas button[aria-selected="true"]{background:var(--fram);color:#fff;box-shadow:0 6px 12px -8px rgba(142,15,67,.8)}
+.zonas button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.zonas+.envio,.zonas~.envio{margin-top:14px}
+.envio[role=tabpanel]:not([hidden]){animation:zona .22s var(--ease)}
+@keyframes zona{from{opacity:0;transform:translateY(6px)}}
+.adc.solo{transform:rotate(-1deg)}
+.adc.solo>span:first-child{font:800 15px var(--tit);color:var(--tinta)}
 .adel{margin-top:16px}
 .adel h3{font:800 18px var(--tit)}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -495,16 +505,35 @@ function irFoto(i){ const g = $('#dv .gal'), trk = g && g.querySelector('.trk');
 /* ---------- Cómo comprar y opiniones ---------- */
 function comoComprar(){
  const w = wa('Hola ' + B.nombre + '! Quiero hacer un pedido');
- const pasos = [1, 2, 3, 4].map(n => [fx(T('Paso ' + n + ' título')), fx(T(n === 3 ? 'Métodos de pago' : n === 4 ? 'Envíos' : 'Paso ' + n + ' texto'))]).filter(x => x[0]);
- if (!pasos.length) return; const sub = fx(T('Frase cómo comprar'));
- let h = `<h2 class="h2">${fx(T('Título cómo comprar')) || '¿Cómo comprar?'}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}<div class="envio"><div><ol class="pasos">${pasos.map((x, i) => `<li><span class="n">${i + 1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></li>`).join('')}</ol>`;
- const enc = fx(T('Texto por encargo')); if (enc) h += `<p class="encargo">${enc}</p>`; h += '</div>';
- const cards = ['Piura', 'Provincia'].map(k => [fx(T(k + ' título')), fx(T(k + ' porcentaje')), fx(T(k + ' detalle'))]).filter(x => x[1]);
- h += '<div class="adel">';
- if (cards.length) { const at = fx(T('Título adelanto')), cx = fx(T('Cancelación'));
-  h += `${at ? `<h3>${at}</h3>` : ''}<div class="adg">${cards.map(x => `<div class="adc"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>${cx ? `<p class="adx">${cx}</p>` : ''}`; }
- const bw = fx(T('Botón escríbenos')); if (w && bw) h += `<a class="btn wa" style="width:100%;margin-top:14px" href="${esc(w)}" target="_blank" rel="noopener">${ICON_WA}${bw}</a>`;
- h += '</div></div>'; $('#comprar').innerHTML = h; $('#comprar').hidden = false; }
+ const sub = fx(T('Frase cómo comprar')), pago = String(B.pago || T('Métodos de pago') || '').replace(/\.$/, '');
+ const p1 = [fx(T('Paso 1 título')) || 'Elige', fx(T('Paso 1 texto')) || 'Mira el catálogo y elige tu tejido, tamaño o modelo.'];
+ const p2 = fx(T('Paso 2 título')) || 'Escríbenos';
+ // Cada lista se puede reemplazar desde la pestaña Marca: filas «Pasos Piura» y «Pasos provincias», una línea por paso: Título | texto
+ const desdeSheets = k => String(T(k) || '').split('\n').map(l => l.split('|')).filter(x => x[0].trim()).map(x => [fx(x[0].trim()), fx((x[1] || '').trim())]);
+ const piura = desdeSheets('Pasos Piura'), prov = desdeSheets('Pasos provincias');
+ const ZONAS = [
+  {id: 'piura', nom: fx(T('Pestaña Piura')) || 'Piura', recibo: 'Piura', pasos: piura.length ? piura : [p1,
+   [p2, fx(T('Paso 2 texto')) || 'Toca «Pedir por WhatsApp» en el producto y te confirmamos stock y colores.'],
+   ['Paga el 50 % para empezar', pago ? 'Con ' + esc(pago) + '.' : ''],
+   ['Recógelo en nuestra casa', 'En Piura no hacemos delivery. Coordinamos el día y la hora por WhatsApp y ahí te pasamos la dirección. También puedes venir a ver los tejidos antes de comprar.'],
+   ['Paga el otro 50 % al recoger', 'Con Yape o Plin.']]},
+  {id: 'prov', nom: fx(T('Pestaña provincias')) || 'Lima y otras provincias', recibo: 'Provincia', pasos: prov.length ? prov : [p1,
+   [p2, 'Toca «Pedir por WhatsApp» en el producto: te confirmamos stock y colores, y te pedimos los datos para el envío.'],
+   ['Paga el 100 % por adelantado', pago ? 'Con ' + esc(pago) + '.' : ''],
+   ['Lo enviamos por Shalom', 'Te confirmamos la fecha de envío por WhatsApp y te mandamos el código para que sigas tu paquete.'],
+   ['Recógelo en Shalom', 'Lo recoges en la agencia Shalom de tu ciudad y ahí pagas el envío.']]}];
+ const enc = fx(T('Texto por encargo')), cx = fx(T('Cancelación')), bw = fx(T('Botón escríbenos'));
+ const np = Math.max(...ZONAS.map(z => z.pasos.length)), sub2 = sub.replace(/\d+(\s*pasos)/i, np + '$1');
+ let h = `<h2 class="h2">${fx(T('Título cómo comprar')) || '¿Cómo comprar?'}</h2>${sub2 ? `<p class="sub">${sub2}</p>` : ''}`;
+ h += `<div class="zonas" role="tablist" aria-label="¿Desde dónde compras?">${ZONAS.map((z, i) => `<button type="button" role="tab" id="zt-${z.id}" aria-controls="zp-${z.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-zona="${z.id}">${z.nom}</button>`).join('')}</div>`;
+ h += ZONAS.map((z, i) => { const pc = fx(T(z.recibo + ' porcentaje')), dt = fx(T(z.recibo + ' detalle'));
+  return `<div class="envio" role="tabpanel" id="zp-${z.id}" aria-labelledby="zt-${z.id}"${i ? ' hidden' : ''}><div><ol class="pasos">${z.pasos.map((x, k) => `<li><span class="n">${k + 1}</span><div><h3>${x[0]}</h3>${x[1] ? `<p>${x[1]}</p>` : ''}</div></li>`).join('')}</ol>${enc ? `<p class="encargo">${enc}</p>` : ''}</div>
+  <div class="adel">${pc ? `<div class="adc solo"><span>${fx(T('Título adelanto')) || '¿Cuánto pagas para empezar?'}</span><b>${pc}</b><span>${dt}</span></div>` : ''}${cx ? `<p class="adx">${cx}</p>` : ''}${w && bw ? `<a class="btn wa" style="width:100%;margin-top:14px" href="${esc(w)}" target="_blank" rel="noopener">${ICON_WA}${bw}</a>` : ''}</div></div>`; }).join('');
+ $('#comprar').innerHTML = h; $('#comprar').hidden = false;
+ const tabs = [...document.querySelectorAll('#comprar [role=tab]')];
+ const ir = t => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#zp-' + b.dataset.zona).hidden = !on; }); requestAnimationFrame(dibujarCinta); };
+ tabs.forEach((t, i) => { t.addEventListener('click', () => ir(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; ir(n); n.focus(); }); });
+}
 function opiniones(){ const op = (B.opiniones || []).filter(o => o && (o.t || o.f)); if (!op.length) return;
  $('#opiniones').innerHTML = `<h2 class="h2" style="margin-top:50px">${fx(T('Título opiniones')) || 'Lo que dicen nuestros clientes'}</h2><div class="opis">${op.map(o => { const t = String(o.t || ''), k = Math.max(t.lastIndexOf(' - '), t.lastIndexOf(' – ')), tx = k > 0 ? t.slice(0, k) : t, nm = k > 0 ? t.slice(k + 3) : '';
   return `<figure class="nota">${o.f ? `<img src="${esc(sz(o.f, 600))}" alt="Foto de ${esc(nm.trim() || 'cliente')}" loading="lazy" referrerpolicy="no-referrer">` : ''}${tx.trim() ? `<blockquote>“${esc(tx.trim())}”</blockquote>` : ''}${nm ? `<figcaption>${esc(nm.trim())}</figcaption>` : ''}</figure>`; }).join('')}</div>`;
