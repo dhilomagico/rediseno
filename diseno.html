@@ -108,6 +108,7 @@ a{color:inherit}
 
 /* ---------- Catálogo ---------- */
 .catalogo{margin-top:44px}
+section[id]{scroll-margin-top:18px}
 .herr{display:grid;gap:12px;margin-top:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chips::-webkit-scrollbar{display:none}
@@ -589,6 +590,7 @@ try {
   const nb = e.target.closest('#dv .nav'); if (nb) { const g = $('#dv .gal'); irFoto(+g.dataset.k + (nb.classList.contains('next') ? 1 : -1)); return; }
   const mb = e.target.closest('#dv .minis button'); if (mb) { irFoto(+mb.dataset.j); return; }
   const c = e.target.closest('.chip'); if (c) { filtro = c.dataset.c; chips(); grilla(); return; }
+  const an = e.target.closest('a[href^="#"]'); if (an && an.getAttribute('href').length > 1) { const d = document.querySelector(an.getAttribute('href')); if (d) { e.preventDefault(); d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); return; } }
   const pb = e.target.closest('.pts button'); if (pb) { const rl = pb.closest('.ph').querySelector('.rl'); rl.scrollTo({left: rl.clientWidth * +pb.dataset.f, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
   const k = e.target.closest('.tj, .hecho'); if (k) ver(P[+k.dataset.i]);
  });
