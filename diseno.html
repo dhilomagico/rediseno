@@ -271,9 +271,9 @@ dialog.ficha[open]::backdrop{background:rgba(42,19,32,.45)}
 .mats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mats span{font:700 13px var(--txt);background:var(--rosa);border-radius:999px;padding:4px 10px}
 .colores{display:flex;gap:7px;margin-top:10px}.colores i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
 .notap{font:700 14px var(--txt);color:#6b4a00;background:#fff4d1;border-radius:12px;padding:10px 12px;margin-top:10px}
-.cajita{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin-top:16px;background:#fff3dc;border:1.5px dashed var(--kraft);border-radius:16px;padding:12px}
-.cajita img,.cajita .ci{width:72px;height:72px;border-radius:10px;object-fit:cover}
-.cajita .ci{background:var(--kraft);position:relative}.cajita .ci::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:var(--fram)}
+.cajita{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;margin-top:18px;background:#fff3dc;border:1.5px dashed var(--kraft);border-radius:16px;padding:14px 16px}
+.cajita img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+.cajita .ci{width:76px;height:76px;transform:rotate(-4deg)}
 .cajita h4{font:800 16px var(--tit)}.cajita p{font:600 13px/1.4 var(--txt);color:#6b4a2a}
 .cbtn{margin-top:8px;font:800 13px var(--txt);padding:7px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--kraft);color:#6b4a2a}
 .cbtn[aria-pressed="true"]{background:var(--kraft);color:#fff}
@@ -303,7 +303,7 @@ dialog.ficha[open]::backdrop{background:rgba(42,19,32,.45)}
  .ficha .asa{display:none}
  .ficha .izq{position:sticky;top:0;align-self:start;padding-bottom:14px}
  .gal{margin:14px 0 0 14px}.minis{margin-left:14px}
- .det{padding:28px 26px 0 10px}
+ .det{padding:30px 30px 0 40px}
 }
 @media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){
@@ -477,7 +477,7 @@ function ver(p){ cur = p; conCaja = false; const o = p.ops || [], im = fotos(p),
   ${o.length ? `<p class="olab">Elige ${esc(String(p.optTit || 'una opción').toLowerCase())}</p><div class="ops" role="group">${o.map((x, j) => `<button class="opt" type="button" data-o="${j}" aria-pressed="${j === 0}">${x.p != null ? '<b>' + dinero(x.p) + '</b>' : ''}${esc(x.t)}</button>`).join('')}</div>` : ''}
   ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}${p.medidas ? `<p class="mini-dato"><b>Medidas:</b> ${esc(p.medidas)}</p>` : ''}${p.material ? `<div class="mats">${p.material.split(',').map(x => x.trim()).filter(Boolean).map(x => `<span>🧶 ${esc(x)}</span>`).join('')}</div>` : ''}
   ${colores(p.colores).length ? `<div class="colores" aria-label="Colores: ${esc(p.colores)}">${colores(p.colores).map(c => `<i style="background:${c}"></i>`).join('')}</div>` : ''}${p.nota ? `<p class="notap">${esc(p.nota)}</p>` : ''}
-  ${(p.caja || []).length && p.stock !== 'Agotado' ? `<div class="cajita">${p.fotoCaja && p.fotoCaja.indexOf(H) === 0 ? `<img src="${esc(sz(p.fotoCaja, 300))}" alt="Caja de regalo" referrerpolicy="no-referrer">` : '<span class="ci" aria-hidden="true"></span>'}<div><h4>${fx(T('Caja título')) || '¡Llévalo listo para regalar!'}</h4><p>${fx(T('Caja frase'))}</p><button class="cbtn" type="button" id="cbtn" aria-pressed="false"></button></div></div>` : ''}
+  ${(p.caja || []).length && p.stock !== 'Agotado' ? `<div class="cajita">${p.fotoCaja && p.fotoCaja.indexOf(H) === 0 ? `<img src="${esc(sz(p.fotoCaja, 300))}" alt="Caja de regalo" referrerpolicy="no-referrer">` : '<svg class="ci" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="73" rx="27" ry="4" fill="#e8cfae"/><path d="M16 36h48v32a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4Z" fill="#c98f52"/><path d="M52 36h12v32a4 4 0 0 1-4 4h-8Z" fill="#a8733c"/><rect x="12" y="27" width="56" height="12" rx="3" fill="#d9a466"/><rect x="12" y="35" width="56" height="4" fill="#b98447" opacity=".6"/><rect x="35" y="27" width="10" height="45" fill="#c2185b"/><rect x="35" y="36" width="10" height="3" fill="#8e0f43" opacity=".5"/><g transform="translate(40 28) scale(1.3) translate(-40 -27)"><path d="M40 27C33 15 18 14 20 22c1.5 6 12 6 20 5Z" fill="#e0407e"/><path d="M40 27c7-12 22-13 20-5-1.5 6-12 6-20 5Z" fill="#e0407e"/><path d="M40 27C34 19 24 17 24 21c0 3 8 5 16 6Z" fill="#b5124f" opacity=".45"/><path d="M40 27c6-8 16-10 16-6 0 3-8 5-16 6Z" fill="#b5124f" opacity=".45"/><path d="M38 28l-7 14 5-1 2 5 3-17Zm4 0 7 14-5-1-2 5-3-17Z" fill="#c2185b"/><ellipse cx="40" cy="27" rx="4.5" ry="4" fill="#f06a9c"/></g></svg>'}<div><h4>${fx(T('Caja título')) || '¡Llévalo listo para regalar!'}</h4><p>${fx(T('Caja frase'))}</p><button class="cbtn" type="button" id="cbtn" aria-pressed="false"></button></div></div>` : ''}
   ${B.whatsapp && p.stock !== 'Agotado' ? `<div class="msg"><small>ASÍ LLEGA TU MENSAJE</small><span id="dmsg"></span></div><a class="btn wa" id="dwa" target="_blank" rel="noopener">${ICON_WA}${fx(T('Botón pedir')) || 'Pedir por WhatsApp'}</a>` : ''}
   ${B.whatsapp && T('Botón personalízalo') ? `<button class="dpers" type="button" id="dpers">${fx(T('Botón personalízalo'))}</button>` : ''}</div></div>`;
  $('#dv').showModal(); elegir(0); $('#dv').querySelector('.scroll').scrollTop = 0; $('#dv').querySelectorAll('.gal img').forEach(im => im.addEventListener('load', altoGal)); altoGal(); }
