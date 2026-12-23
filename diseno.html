@@ -185,7 +185,9 @@ a{color:inherit}
 .perf textarea,.perf input[type=text],.perf input[type=date]{width:100%;background:#fffafc;border:2px solid var(--linea);border-radius:14px;padding:12px 14px;font:400 18px/1.5 var(--swash)}
 .perf input[type=date],.perf input[type=text]{font:600 16px var(--txt)}
 .perf textarea:focus,.perf input:focus{outline:none;border-color:var(--fram)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.duo label,.duo input{min-width:0;width:100%;box-sizing:border-box}
+@media (max-width:440px){.duo{grid-template-columns:1fr}}
 .pcj{display:flex;gap:10px;align-items:center;font:700 15px var(--txt)}
 .pcj input{width:20px;height:20px;accent-color:var(--fram)}
 .hint{font:600 14px/1.45 var(--txt);color:var(--suave)}
