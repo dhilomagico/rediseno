@@ -236,6 +236,14 @@ section[id]{scroll-margin-top:18px}
 .mpasos{margin:14px 0 0 20px;display:grid;gap:4px;font:600 15px var(--txt);color:var(--suave)}
 .perf{display:grid;gap:16px;margin-top:20px;padding-top:18px;border-top:1.5px dashed #ecd9e2}
 .flab{display:block;font:800 15px var(--txt);margin-bottom:8px}
+.base{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff7fa;border:1.5px dashed var(--fram);border-radius:16px;padding:10px 12px}
+.base img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.base small{display:block;font:800 11px var(--txt);color:var(--fram);letter-spacing:.04em}
+.base b{display:block;font:800 16px/1.2 var(--tit)}
+.base span{display:block;font:600 13px var(--txt);color:var(--suave)}
+.base button{font:800 13px var(--txt);color:var(--fram2);padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--linea)}
+.base:not([hidden]){animation:baseIn .3s var(--ease)}
+@keyframes baseIn{from{opacity:0;transform:translateY(8px)}}
 .flab small{font-weight:600;color:var(--suave)}
 .pchips{display:flex;flex-wrap:wrap;gap:8px}
 .pchip{font:700 14px var(--txt);padding:9px 13px;border-radius:999px;background:var(--rosa);transition:transform .16s var(--ease)}
@@ -631,22 +639,38 @@ function personalizado(){ if (!B.whatsapp) return;
  if (desde) h += `<p class="anchor" style="margin-top:14px">Personalizados desde <b>${desde}</b></p>`;
  if (B.perNota) h += `<p class="noropa" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg><span>${esc(B.perNota)}</span></p>`;
  h += '</div><form class="perf" id="perf" novalidate>';
- if (TIPOS.length) h += `<div><span class="flab">${fx(T('Pregunta 1'))}</span><div class="pchips" role="group">${TIPOS.map(t => `<button class="pchip" type="button" data-g="tipo" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
- h += `<label><span class="flab">${fx(T('Pregunta 2'))}</span><textarea id="pdesc" rows="4" placeholder="${esc(T('Ejemplo pregunta 2'))}"></textarea></label>`;
- if (TAMS.length) h += `<div><span class="flab">${fx(T('Pregunta 3'))}</span><div class="pchips" role="group">${TAMS.map(t => `<button class="pchip" type="button" data-g="tam" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
+ h += `<div class="base" id="pbase" hidden></div>`;
+ if (TIPOS.length) h += `<div data-q="tipo"><span class="flab" data-t="${esc(String(T('Pregunta 1')).replace(/^\s*\d+\.\s*/, ''))}">${fx(T('Pregunta 1'))}</span><div class="pchips" role="group">${TIPOS.map(t => `<button class="pchip" type="button" data-g="tipo" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
+ h += `<label data-q="idea"><span class="flab" data-t="${esc(String(T('Pregunta 2')).replace(/^\s*\d+\.\s*/, ''))}">${fx(T('Pregunta 2'))}</span><textarea id="pdesc" rows="4" placeholder="${esc(T('Ejemplo pregunta 2'))}"></textarea></label>`;
+ if (TAMS.length) h += `<div data-q="tam"><span class="flab" data-t="${esc(String(T('Pregunta 3')).replace(/^\s*\d+\.\s*/, ''))}">${fx(T('Pregunta 3'))}</span><div class="pchips" role="group">${TAMS.map(t => `<button class="pchip" type="button" data-g="tam" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
  const cj = fx(T('Texto cajita formulario')); if (cj) h += `<label class="pcj"><input type="checkbox" id="pcaja"> ${cj}</label>`;
- h += `<div class="duo"><label><span class="flab">${fx(T('Pregunta 4'))} <small>(opcional)</small></span><input type="date" id="pfecha" min="${hoy.toISOString().slice(0, 10)}"></label><label><span class="flab">${fx(T('Pregunta nombre'))} <small>(opcional)</small></span><input type="text" id="pnom" autocomplete="given-name"></label></div>`;
+ h += `<div class="duo"><label data-q="fecha"><span class="flab" data-t="${esc(String(T('Pregunta 4')).replace(/^\s*\d+\.\s*/, ''))}" data-opc="1">${fx(T('Pregunta 4'))} <small>(opcional)</small></span><input type="date" id="pfecha" min="${hoy.toISOString().slice(0, 10)}"></label><label><span class="flab">${fx(T('Pregunta nombre'))} <small>(opcional)</small></span><input type="text" id="pnom" autocomplete="given-name"></label></div>`;
  const fr = fx(T('Texto fotos de referencia')), pv = fx(T('Texto privacidad formulario'));
  h += `${fr ? `<p class="hint">${fr}</p>` : ''}<p class="perr" id="perr" role="alert" hidden></p><button class="btn wa" type="submit">${ICON_WA}${fx(T('Botón enviar idea')) || 'Enviar por WhatsApp'}</button><p class="hint">${pv} <button type="button" class="lnk" data-legal="priv">Ver privacidad</button></p></form></div>`;
  $('#pide').innerHTML = h; $('#pide').hidden = false; }
 function marcarChip(b){ const g = b.dataset.g, on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('.pchip[data-g="' + g + '"]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
 function elegido(g){ const b = document.querySelector('.pchip[data-g="' + g + '"][aria-pressed="true"]'); return b ? b.dataset.v : ''; }
-function abrirPide(texto){ const s = $('#pide'); if (!s || s.hidden) return; if ($('#dv').open) $('#dv').close(); s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
- const ta = $('#pdesc'); if (texto && ta && !ta.value.trim()) ta.value = texto; if (ta) setTimeout(() => { ta.focus({preventScroll: true}); const n = ta.value.length; ta.setSelectionRange(n, n); }, 600); }
-function enviarPedido(e){ e.preventDefault(); const d = $('#pdesc').value.trim(), tp = elegido('tipo'), er = $('#perr');
+let baseP = null, phOriginal = null;
+function renumerar(){ let n = 0; document.querySelectorAll('#perf .flab[data-t]').forEach(f => { const caja = f.closest('[data-q]'); if (caja && caja.hidden) return; n++; f.innerHTML = n + '. ' + esc(f.dataset.t) + (f.dataset.opc ? ' <small>(opcional)</small>' : ''); }); }
+function ponerBase(p){ baseP = p; const b = $('#pbase'), ta = $('#pdesc'); if (!b || !ta) return;
+ if (phOriginal === null) phOriginal = ta.placeholder;
+ document.querySelectorAll('#perf .pchip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+ ['tipo', 'tam'].forEach(k => { const q = document.querySelector('#perf [data-q="' + k + '"]'); if (q) q.hidden = !!p; });
+ if (p) { const f = fotos(p)[0];
+  b.innerHTML = `${f ? `<img src="${esc(sz(f, 160))}" alt="" referrerpolicy="no-referrer">` : ''}<div><small>Personalizando</small><b>${esc(p.nombre)}</b><span>${esc(p.cat || '')}</span></div><button type="button" id="pquitar" aria-label="Quitar ${esc(p.nombre)} y pedir otra idea">Quitar</button>`;
+  b.hidden = false; ta.value = ''; ta.placeholder = '¿Qué le cambiamos? Por ejemplo: el color, un detalle o el tamaño.';
+ } else { b.hidden = true; b.innerHTML = ''; ta.value = ''; ta.placeholder = phOriginal || ''; }
+ const fi = document.querySelector('#perf [data-q="idea"] .flab'); if (fi) { if (!fi.dataset.t0) fi.dataset.t0 = fi.dataset.t; fi.dataset.t = p ? '¿Qué le cambiamos?' : fi.dataset.t0; }
+ $('#perr').hidden = true; renumerar(); requestAnimationFrame(dibujarCinta); }
+function abrirPide(texto, p){ const s = $('#pide'); if (!s || s.hidden) return; if ($('#dv').open) $('#dv').close(); s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+ const ta = $('#pdesc');
+ if (p) ponerBase(p); else { if (baseP) ponerBase(null); if (texto && ta) ta.value = texto; }
+ if (ta) setTimeout(() => { ta.focus({preventScroll: true}); const n = ta.value.length; ta.setSelectionRange(n, n); }, 600); }
+function enviarPedido(e){ e.preventDefault(); const d = $('#pdesc').value.trim(), tp = baseP ? '' : elegido('tipo'), er = $('#perr');
+ if (baseP && !d) { er.hidden = false; er.textContent = 'Cuéntanos qué le cambiamos al ' + baseP.nombre + '.'; $('#pdesc').focus(); return; }
  if (!d && !tp) { er.hidden = false; er.textContent = 'Elige qué te tejemos o cuéntanos un poquito tu idea 💕'; $('#pdesc').focus(); return; }
  er.hidden = true; const f = $('#pfecha').value, nm = $('#pnom').value.trim(), tm = elegido('tam'); const x = ['Hola ' + B.nombre + '! ✨ Quiero un pedido personalizado:'];
- if (tp) x.push('• Qué: ' + tp); if (d) x.push('• Mi idea: ' + d); if (tm) x.push('• Tamaño: ' + tm); if ($('#pcaja') && $('#pcaja').checked) x.push('• Con cajita de regalo 🎁'); if (f) x.push('• Lo necesito para el: ' + f.split('-').reverse().join('/')); if (nm) x.push('• Mi nombre: ' + nm);
+ if (baseP) x.push('• Basado en: ' + baseP.nombre); if (tp) x.push('• Qué: ' + tp); if (d) x.push((baseP ? '• Cambios: ' : '• Mi idea: ') + d); if (tm && !baseP) x.push('• Tamaño: ' + tm); if ($('#pcaja') && $('#pcaja').checked) x.push('• Con cajita de regalo 🎁'); if (f) x.push('• Lo necesito para el: ' + f.split('-').reverse().join('/')); if (nm) x.push('• Mi nombre: ' + nm);
  const a = document.createElement('a'); a.href = wa(x.join(NL)); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 
 /* ---------- Pie y términos ---------- */
@@ -694,7 +718,8 @@ try {
   const lg = e.target.closest('[data-legal]'); if (lg) { abrirLegal(lg.dataset.legal); return; }
   if (e.target.closest('#fab')) { abrirPide(''); return; }
   const ep = e.target.closest('[data-pide]'); if (ep) { abrirPide('Quiero: ' + ep.dataset.pide); return; }
-  if (e.target.closest('#dpers')) { const nm = cur ? cur.nombre : ''; abrirPide('Como el «' + nm + '», pero '); return; }
+  if (e.target.closest('#dpers')) { if (cur) abrirPide('', cur); return; }
+  if (e.target.closest('#pquitar')) { ponerBase(null); $('#pdesc').focus(); return; }
   const pt = e.target.closest('.pchip'); if (pt) { marcarChip(pt); return; }
   if (e.target.closest('#cbtn')) { conCaja = !conCaja; elegir(cur._j || 0); return; }
   const ob = e.target.closest('#dv .opt'); if (ob) { elegir(+ob.dataset.o); return; }
