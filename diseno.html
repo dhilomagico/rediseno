@@ -695,9 +695,9 @@ function dibujarCinta(){ const cont = $('#conCinta'), svg = $('#cinta'); if (!co
  const marcas = ['#confia', '#temporada', '#catalogo', '#materiales', '#comprar', '#opiniones', '#pide'].map(s => $(s)).filter(e => e && !e.hidden).map(e => e.getBoundingClientRect().top - r.top + 22);
  const caja = $('#regalo'); const cr = caja.getBoundingClientRect(); let y0 = cr.bottom - r.top - 8, x0 = Math.min(cr.left - r.left + cr.width * .54, W * 3);
  if (innerWidth >= 860) { x0 = x; y0 = Math.max(10, cr.top - r.top + cr.height * .5); }
- const H2 = cont.scrollHeight - 30; let d = `M${x0.toFixed(1)} ${y0.toFixed(1)} C ${x0} ${y0 + 60}, ${x} ${y0 + 40}, ${x} ${y0 + 110}`; let y = y0 + 110, lado = 1;
+ svg.style.height = '0px'; const Hc = cont.offsetHeight; const H2 = Hc - 30; let d = `M${x0.toFixed(1)} ${y0.toFixed(1)} C ${x0} ${y0 + 60}, ${x} ${y0 + 40}, ${x} ${y0 + 110}`; let y = y0 + 110, lado = 1;
  [...marcas.filter(m => m > y + 40), H2].forEach(m => { const mid = (y + m) / 2; d += ` S ${x + 9 * lado} ${mid}, ${x} ${m}`; lado *= -1; y = m; });
- svg.setAttribute('viewBox', `0 0 ${W} ${cont.scrollHeight}`); svg.style.height = cont.scrollHeight + 'px'; svg.setAttribute('width', W);
+ svg.setAttribute('viewBox', `0 0 ${W} ${Hc}`); svg.style.height = Hc + 'px'; svg.setAttribute('width', W);
  svg.innerHTML = `<path d="${d}" stroke="#f3c6d7" stroke-width="7"/><path id="cintaV" d="${d}" stroke="#c2185b" stroke-width="7"/>${marcas.filter(m => m > y0 + 100).map(m => `<circle cx="${x}" cy="${m}" r="7"/>`).join('')}`;
  const v = $('#cintaV'); largo = v.getTotalLength(); v.style.strokeDasharray = largo; coser(); }
 function coser(){ const v = $('#cintaV'); if (!v) return; if (reduce) { v.style.strokeDashoffset = 0; return; } const r = $('#conCinta').getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / r.height)); v.style.strokeDashoffset = largo * (1 - p); }
@@ -740,6 +740,7 @@ try {
  addEventListener('resize', altoGal);
  const pf = $('#perf'); if (pf) pf.addEventListener('submit', enviarPedido);
  addEventListener('scroll', coser, {passive: true}); addEventListener('resize', () => requestAnimationFrame(dibujarCinta));
+ if ('ResizeObserver' in window) { let rt; let hPrev = 0; new ResizeObserver(() => { const h = $('#conCinta').offsetHeight; if (Math.abs(h - hPrev) < 2) return; hPrev = h; clearTimeout(rt); rt = setTimeout(dibujarCinta, 120); }).observe($('#conCinta')); }
  addEventListener('load', () => requestAnimationFrame(dibujarCinta)); setTimeout(dibujarCinta, 1200); requestAnimationFrame(dibujarCinta);
 } catch (err) { $('#grid').textContent = 'Error al mostrar el catálogo: ' + err.message; }
 }
